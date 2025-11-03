@@ -15,6 +15,19 @@ app.use(express.json());
 app.use(express.json());
 
 
+
+
+
+app.get('/', (req, res) => {
+    // Si acceden a la URL base, dales un mensaje de bienvenida y las instrucciones.
+    res.send({
+        status: 'API en vivo',
+        message: 'Accede a la ruta /api/products para ver los recursos.',
+        docs_url: 'https://mi-api-express-mysql.onrender.com/api/products'
+    });
+});
+
+
 // ----------------------------------------------------
 // 1. GET /api/products - Ver todos los productos
 // ----------------------------------------------------
