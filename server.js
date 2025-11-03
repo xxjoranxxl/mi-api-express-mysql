@@ -78,27 +78,31 @@ app.get('/api/products/:id', async (req, res) => {
 // 3. POST /api/products - Crear un nuevo producto
 // ----------------------------------------------------
 app.post('/api/products', async (req, res) => {
-    try {
-        const { name, description, price, stock, image_url } = req.body;
+  try {
+    let { name, description, price, stock, image_url } = req.body;
 
-        // Validación básica de datos
-        if (!name || !price) {
-            return res.status(400).json({ error: 'El nombre y el precio son obligatorios.' });
-        }
-
-        const query = 'INSERT INTO products (name, description, price, stock, image_url) VALUES (?, ?, ?, ?, ?)';
-        const [result] = await db.query(query, [name, description, price, stock, image_url]);
-
-        res.status(201).json({ 
-            message: 'Producto creado exitosamente.',
-            id: result.insertId,
-            product: req.body
-        });
-    } catch (error) {
-        console.error('Error al crear producto:', error);
-        res.status(500).json({ error: 'Error al crear el producto.' });
+    if (!name || price === undefined || price === '') {
+      return res.status(400).json({ error: 'El nombre y el precio son obligatorios.' });
     }
+
+    // Asegurar tipos
+    price = parseFloat(price) || 0;
+    stock = parseInt(stock) || 0;
+
+    const query = 'INSERT INTO products (name, description, price, stock, image_url) VALUES (?, ?, ?, ?, ?)';
+    const [result] = await db.query(query, [name, description || '', price, stock, image_url || '']);
+
+    res.status(201).json({
+      message: '✅ Producto creado exitosamente',
+      id: result.insertId,
+      product: { name, description, price, stock, image_url }
+    });
+  } catch (error) {
+    console.error('❌ Error al crear producto:', error);
+    res.status(500).json({ error: 'Error al crear el producto en el servidor.' });
+  }
 });
+
 
 // ----------------------------------------------------
 // 4. PUT /api/products/:id - Actualizar un producto
