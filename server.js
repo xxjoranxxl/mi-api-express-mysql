@@ -3,12 +3,17 @@
 require('dotenv').config();
 const express = require('express');
 const db = require('./db'); // Importa el pool de conexiones de la base de datos
+const cors = require('cors');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware para parsear JSON en las solicitudes POST y PUT
 app.use(express.json());
+
+
+app.use(express.json());
+
 
 // ----------------------------------------------------
 // 1. GET /api/products - Ver todos los productos
